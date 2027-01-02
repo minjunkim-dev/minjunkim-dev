@@ -21,13 +21,13 @@
 | **B2B 데이터 수집 SDK·인증 서버** | SDK는 공급 계약 무산으로 고객사 전달 전 중단 · 설계와 결과 검증 담당 · Swift·Kotlin SDK, Node.js·PostgreSQL 인증 서버 · 고객사 영구 API 비밀키가 앱에 들어가지 않는 일회용 토큰 구조 · Android SDK 테스트 간헐 실패 2,400세션 중 15건→0건, 에이전트가 원인을 찾아 고치고, 본인이 같은 조건으로 다시 돌려 확인 | 비공개 |
 | **사내 CI/CD·배포** | 2026.07–10, 앱 업무와 병행 · 메모리 부족(OOM)으로 Android CI가 실패해, 컴파일 동시 실행 제한을 CI에만 두도록 조건을 정하고 PR 검사의 release 컴파일 첫 통과를 확인 · CI 서버 디스크 사용률 100%→43%, 디스크가 찰수록 오래된 데이터를 더 일찍 지우는 정리 작업 자동화 · 마이주식 Android CI 빌드 413초→174초(유휴 상태의 이전 Runner vs 캐시 있는 새 Runner) · 웹 프론트 3종 배포를 공개 URL 응답의 SHA-256 일치로 판정, 롤백 추가 · Bitbucket·Jenkins에서 GitLab으로 저장소 8개 이전 | [배포 검증 글](https://minjunkim-dev.github.io/writing/web-deploy-verify-public-sha256/) |
 | **사내 모니터링·사내망** | Prometheus·Grafana로 서버 10대·대상 18개 수집, 알림 16개 · 사내망을 OpenVPN에서 Cloudflare WARP(Zero Trust)로 전환 | 비공개 |
-| **마이주식** | Flutter·Firebase · 인턴 프로젝트 기술 지원(보안·배포·서버리스 백엔드) · 1.1.0 출시 당일 1.0.0 앱의 가입 실패를 운영 로그로 추적해 복구 · Firebase Functions 통합 테스트 572건 74.5초→약 20초(로컬, 워커 4개) | [App Store](https://apps.apple.com/kr/app/id6805333415) · [Google Play](https://play.google.com/store/apps/details?id=com.personalai.mytalk) · [ONE store](https://m.onestore.co.kr/v2/ko-kr/app/0001009180) |
+| **마이주식** | Flutter·Firebase · 인턴 프로젝트 기술 지원(보안·배포·서버리스 백엔드) · 1.1.0 출시 당일 1.0.0 앱의 가입 실패를 복구하고, 가입 성공을 운영 로그로 확인 · Firebase Functions 통합 테스트 572건 74.5초→약 20초(로컬, 워커 4개) | [App Store](https://apps.apple.com/kr/app/id6805333415) · [Google Play](https://play.google.com/store/apps/details?id=com.personalai.mytalk) · [ONE store](https://m.onestore.co.kr/v2/ko-kr/app/0001009180) |
 
 ## Projects
 
 | Project | What | Highlights |
 |---|---|---|
-| [Runstir](https://github.com/minjunkim-labs/mobile-runtime) | 앱 개발 환경 준비·실행 도구 (Swift 6.2, alpha). alpha는 버전을 고정한 공개 React Native 앱으로 검증. Native 앱 실행·Flutter SDK 준비·macOS GUI는 main에 병합, alpha 검증 전 | 목표·범위와 주요 결정은 본인, 구현은 주로 AI 코딩 에이전트 · 다른 프로젝트의 개발 서버(Metro)를 재사용해 실패를 성공으로 보고하던 문제 수정 · alpha.4 기준 테스트 482개 · ADR 40건 · Homebrew alpha |
+| [Runstir](https://github.com/minjunkim-labs/mobile-runtime) | 앱 개발 환경 준비·실행 도구 (Swift 6.2, alpha). alpha는 버전을 고정한 공개 React Native 앱으로 검증. Native 앱 실행·Flutter SDK 준비·macOS GUI는 main에 병합, alpha 검증 전 | 목표·범위와 주요 결정, 결과 검증은 본인, 구현은 주로 AI 코딩 에이전트 · 다른 프로젝트의 개발 서버(Metro)를 재사용해 실패를 성공으로 보고하던 문제 수정 · alpha.4 기준 테스트 482개 · ADR 40건 · Homebrew alpha |
 | [smallnext](https://github.com/minjunkim-labs/smallnext) | 큰 목표를 지금 할 수 있는 다음 행동 하나로 바꾸는 플래너 (SwiftUI + Rust API, 미출시) | LLM 생성기·검사기 분리 · 비용 예약·정산 원장 · 생성·검사 전체 시간 중앙값 −16.9%(로컬 CLI, AB/BA 4쌍) |
 | queue-lab | LLM 호출처럼 오래 걸리는 작업을 큐에 넣고 워커가 처리하는 서버 실험 (Rust, Redis Streams, 비공개 저장소) | 범위·목표와 주요 선택은 본인, 설계안·구현·측정은 AI 코딩 에이전트 · 접수 응답 p95 26.9\~31.9초→0.97\~1.16ms · 부하 중 워커 `kill -9` 5회(작업 1,000개)에서 접수한 작업 유실 0 · 모두 mock LLM, 한 머신, 5 jobs/s 기준 |
 | [repo-baseline](https://github.com/minjunkim-labs/repo-baseline) · [repo-office](https://github.com/minjunkim-labs/repo-office) | 개인 저장소가 함께 따르는 개발 규칙과 도구. repo-office는 이슈 하나를 단계로 나눠 돌려 리뷰까지 끝난 PR로 만든 에이전트 파이프라인 실험(2026.10~11, 보관) | AI가 만든 PR도 다른 컨텍스트 리뷰·필수 CI·머지 큐를 거쳐 병합 · GitHub 저장소 설정을 스크립트로 검사·적용 |

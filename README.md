@@ -4,7 +4,7 @@
 
 4년 4개월 동안 주로 iOS 앱을 개발했고, 심사·출시·운영까지 맡았습니다. Personal AI(구 SNPLAB)에서 2022.06부터 2026.10까지 MyD iOS 앱과 tbn교통방송 React Native 앱을 만들었고, 국방부 장병e음 앱에는 직접 만든 iOS 모바일 신분증 모듈을 통합했습니다.
 
-2025년 하반기부터는 원인 분석과 구현을 주로 AI 코딩 에이전트에게 맡기고, 저는 지켜야 할 조건을 정하고 결과를 검증합니다. 2026년에는 같은 방식으로 사내 고객 문의 자동 답변(RAG)을 운영에 연결하고, B2B 데이터 수집 SDK와 인증 서버를 설계하고, 사내 CI/CD·배포·모니터링·사내망을 맡았습니다.
+2026년에 맡은 B2B 데이터 수집 SDK·인증 서버, 사내 고객 문의 자동 답변(RAG), 사내 CI/CD·배포·모니터링은 제가 설계하거나 조건을 정하고 결과를 검증했고, 구현은 주로 AI 코딩 에이전트가 했습니다. 앱 코드에도 2025년 하반기부터 에이전트를 썼습니다. 고객 문의 자동 답변은 운영에 연결했고, 사내망도 맡았습니다.
 
 포트폴리오: [portfolio.minjunkim-dev.workers.dev](https://portfolio.minjunkim-dev.workers.dev/)
 
@@ -27,7 +27,7 @@
 
 | Project | What | Highlights |
 |---|---|---|
-| [Runstir](https://github.com/minjunkim-labs/mobile-runtime) | 앱 개발 환경 준비·실행 도구 (Swift 6.2, alpha). alpha는 버전을 고정한 공개 React Native 앱으로 검증. Native 앱 실행·Flutter SDK 준비·macOS GUI는 main에 병합, alpha 검증 전 | 다른 프로젝트의 개발 서버(Metro)를 재사용해 실패를 성공으로 보고하던 문제 수정 · alpha.4 기준 테스트 482개 · ADR 40건 · Homebrew alpha |
+| [Runstir](https://github.com/minjunkim-labs/mobile-runtime) | 앱 개발 환경 준비·실행 도구 (Swift 6.2, alpha). alpha는 버전을 고정한 공개 React Native 앱으로 검증. Native 앱 실행·Flutter SDK 준비·macOS GUI는 main에 병합, alpha 검증 전 | 목표·범위와 주요 결정은 본인, 구현은 주로 AI 코딩 에이전트 · 다른 프로젝트의 개발 서버(Metro)를 재사용해 실패를 성공으로 보고하던 문제 수정 · alpha.4 기준 테스트 482개 · ADR 40건 · Homebrew alpha |
 | [smallnext](https://github.com/minjunkim-labs/smallnext) | 큰 목표를 지금 할 수 있는 다음 행동 하나로 바꾸는 플래너 (SwiftUI + Rust API, 미출시) | LLM 생성기·검사기 분리 · 비용 예약·정산 원장 · 생성·검사 전체 시간 중앙값 −16.9%(로컬 CLI, AB/BA 4쌍) |
 | queue-lab | LLM 호출처럼 오래 걸리는 작업을 큐에 넣고 워커가 처리하는 서버 실험 (Rust, Redis Streams, 비공개 저장소) | 범위·목표와 주요 선택은 본인, 설계안·구현·측정은 AI 코딩 에이전트 · 접수 응답 p95 26.9\~31.9초→0.97\~1.16ms · 부하 중 워커 `kill -9` 5회(작업 1,000개)에서 접수한 작업 유실 0 · 모두 mock LLM, 한 머신, 5 jobs/s 기준 |
 | [repo-baseline](https://github.com/minjunkim-labs/repo-baseline) · [repo-office](https://github.com/minjunkim-labs/repo-office) | 개인 저장소가 함께 따르는 개발 규칙과 도구. repo-office는 이슈 하나를 단계로 나눠 돌려 리뷰까지 끝난 PR로 만든 에이전트 파이프라인 실험(2026.10~11, 보관) | AI가 만든 PR도 다른 컨텍스트 리뷰·필수 CI·머지 큐를 거쳐 병합 · GitHub 저장소 설정을 스크립트로 검사·적용 |
